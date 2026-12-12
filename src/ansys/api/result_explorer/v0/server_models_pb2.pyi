@@ -1873,6 +1873,9 @@ class Info(google.protobuf.message.Message):
     HPS_CONFIGURED_FIELD_NUMBER: builtins.int
     MEMORY_FIELD_NUMBER: builtins.int
     AUTH_TYPE_FIELD_NUMBER: builtins.int
+    AUTH_URL_FIELD_NUMBER: builtins.int
+    SPA_CLIENT_ID_FIELD_NUMBER: builtins.int
+    OIDC_REQUIRED_SCOPE_FIELD_NUMBER: builtins.int
     SETTINGS_FIELD_NUMBER: builtins.int
     BUILD_INFO_FIELD_NUMBER: builtins.int
     GATEWAY_CONNECTION_INFO_FIELD_NUMBER: builtins.int
@@ -1880,6 +1883,9 @@ class Info(google.protobuf.message.Message):
     version: builtins.str
     hps_configured: builtins.bool
     auth_type: global___AuthType.ValueType
+    auth_url: builtins.str
+    spa_client_id: builtins.str
+    oidc_required_scope: builtins.str
     @property
     def memory(self) -> global___Memory: ...
     @property
@@ -1896,13 +1902,23 @@ class Info(google.protobuf.message.Message):
         hps_configured: builtins.bool | None = ...,
         memory: global___Memory | None = ...,
         auth_type: global___AuthType.ValueType = ...,
+        auth_url: builtins.str | None = ...,
+        spa_client_id: builtins.str | None = ...,
+        oidc_required_scope: builtins.str | None = ...,
         settings: global___Settings | None = ...,
         build_info: global___BuildInfo | None = ...,
         gateway_connection_info: global___InfoGatewayConnectionInfo | None = ...,
     ) -> None: ...
-    def HasField(self, field_name: typing.Literal["_hps_configured", b"_hps_configured", "build_info", b"build_info", "gateway_connection_info", b"gateway_connection_info", "hps_configured", b"hps_configured", "memory", b"memory", "settings", b"settings"]) -> builtins.bool: ...
-    def ClearField(self, field_name: typing.Literal["_hps_configured", b"_hps_configured", "auth_type", b"auth_type", "build_info", b"build_info", "gateway_connection_info", b"gateway_connection_info", "hps_configured", b"hps_configured", "memory", b"memory", "name", b"name", "settings", b"settings", "version", b"version"]) -> None: ...
+    def HasField(self, field_name: typing.Literal["_auth_url", b"_auth_url", "_hps_configured", b"_hps_configured", "_oidc_required_scope", b"_oidc_required_scope", "_spa_client_id", b"_spa_client_id", "auth_url", b"auth_url", "build_info", b"build_info", "gateway_connection_info", b"gateway_connection_info", "hps_configured", b"hps_configured", "memory", b"memory", "oidc_required_scope", b"oidc_required_scope", "settings", b"settings", "spa_client_id", b"spa_client_id"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["_auth_url", b"_auth_url", "_hps_configured", b"_hps_configured", "_oidc_required_scope", b"_oidc_required_scope", "_spa_client_id", b"_spa_client_id", "auth_type", b"auth_type", "auth_url", b"auth_url", "build_info", b"build_info", "gateway_connection_info", b"gateway_connection_info", "hps_configured", b"hps_configured", "memory", b"memory", "name", b"name", "oidc_required_scope", b"oidc_required_scope", "settings", b"settings", "spa_client_id", b"spa_client_id", "version", b"version"]) -> None: ...
+    @typing.overload
+    def WhichOneof(self, oneof_group: typing.Literal["_auth_url", b"_auth_url"]) -> typing.Literal["auth_url"] | None: ...
+    @typing.overload
     def WhichOneof(self, oneof_group: typing.Literal["_hps_configured", b"_hps_configured"]) -> typing.Literal["hps_configured"] | None: ...
+    @typing.overload
+    def WhichOneof(self, oneof_group: typing.Literal["_oidc_required_scope", b"_oidc_required_scope"]) -> typing.Literal["oidc_required_scope"] | None: ...
+    @typing.overload
+    def WhichOneof(self, oneof_group: typing.Literal["_spa_client_id", b"_spa_client_id"]) -> typing.Literal["spa_client_id"] | None: ...
 
 global___Info = Info
 
