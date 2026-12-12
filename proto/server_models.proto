@@ -681,11 +681,17 @@ message Info {
 
   AuthType auth_type = 5;
 
-  Settings settings = 6;
+  optional string auth_url = 6;
 
-  BuildInfo build_info = 7;
+  optional string spa_client_id = 7;
 
-  InfoGatewayConnectionInfo gateway_connection_info = 8;
+  optional string oidc_required_scope = 8;
+
+  Settings settings = 9;
+
+  BuildInfo build_info = 10;
+
+  InfoGatewayConnectionInfo gateway_connection_info = 11;
 
 }
 
