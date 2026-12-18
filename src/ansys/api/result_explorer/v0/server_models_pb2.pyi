@@ -290,6 +290,25 @@ SHELL_POSITION_MAX: ShellPosition.ValueType  # 5
 SHELL_POSITION_AVERAGE: ShellPosition.ValueType  # 6
 global___ShellPosition = ShellPosition
 
+class _SolutionStatus:
+    ValueType = typing.NewType("ValueType", builtins.int)
+    V: typing_extensions.TypeAlias = ValueType
+
+class _SolutionStatusEnumTypeWrapper(google.protobuf.internal.enum_type_wrapper._EnumTypeWrapper[_SolutionStatus.ValueType], builtins.type):
+    DESCRIPTOR: google.protobuf.descriptor.EnumDescriptor
+    SOLUTION_STATUS_LOADING: _SolutionStatus.ValueType  # 0
+    SOLUTION_STATUS_WAITING_FOR_RESULTS: _SolutionStatus.ValueType  # 1
+    SOLUTION_STATUS_READY: _SolutionStatus.ValueType  # 2
+    SOLUTION_STATUS_ERROR: _SolutionStatus.ValueType  # 3
+
+class SolutionStatus(_SolutionStatus, metaclass=_SolutionStatusEnumTypeWrapper): ...
+
+SOLUTION_STATUS_LOADING: SolutionStatus.ValueType  # 0
+SOLUTION_STATUS_WAITING_FOR_RESULTS: SolutionStatus.ValueType  # 1
+SOLUTION_STATUS_READY: SolutionStatus.ValueType  # 2
+SOLUTION_STATUS_ERROR: SolutionStatus.ValueType  # 3
+global___SolutionStatus = SolutionStatus
+
 class _SolverTextOutputType:
     ValueType = typing.NewType("ValueType", builtins.int)
     V: typing_extensions.TypeAlias = ValueType
@@ -354,10 +373,12 @@ class _WsUpdateMessageType:
 class _WsUpdateMessageTypeEnumTypeWrapper(google.protobuf.internal.enum_type_wrapper._EnumTypeWrapper[_WsUpdateMessageType.ValueType], builtins.type):
     DESCRIPTOR: google.protobuf.descriptor.EnumDescriptor
     WS_UPDATE_MESSAGE_TYPE_NEW_DATA: _WsUpdateMessageType.ValueType  # 0
+    WS_UPDATE_MESSAGE_TYPE_SOLUTION_UPDATED: _WsUpdateMessageType.ValueType  # 1
 
 class WsUpdateMessageType(_WsUpdateMessageType, metaclass=_WsUpdateMessageTypeEnumTypeWrapper): ...
 
 WS_UPDATE_MESSAGE_TYPE_NEW_DATA: WsUpdateMessageType.ValueType  # 0
+WS_UPDATE_MESSAGE_TYPE_SOLUTION_UPDATED: WsUpdateMessageType.ValueType  # 1
 global___WsUpdateMessageType = WsUpdateMessageType
 
 @typing.final
@@ -1873,6 +1894,9 @@ class Info(google.protobuf.message.Message):
     HPS_CONFIGURED_FIELD_NUMBER: builtins.int
     MEMORY_FIELD_NUMBER: builtins.int
     AUTH_TYPE_FIELD_NUMBER: builtins.int
+    AUTH_URL_FIELD_NUMBER: builtins.int
+    SPA_CLIENT_ID_FIELD_NUMBER: builtins.int
+    OIDC_REQUIRED_SCOPE_FIELD_NUMBER: builtins.int
     SETTINGS_FIELD_NUMBER: builtins.int
     BUILD_INFO_FIELD_NUMBER: builtins.int
     GATEWAY_CONNECTION_INFO_FIELD_NUMBER: builtins.int
@@ -1880,6 +1904,9 @@ class Info(google.protobuf.message.Message):
     version: builtins.str
     hps_configured: builtins.bool
     auth_type: global___AuthType.ValueType
+    auth_url: builtins.str
+    spa_client_id: builtins.str
+    oidc_required_scope: builtins.str
     @property
     def memory(self) -> global___Memory: ...
     @property
@@ -1896,13 +1923,23 @@ class Info(google.protobuf.message.Message):
         hps_configured: builtins.bool | None = ...,
         memory: global___Memory | None = ...,
         auth_type: global___AuthType.ValueType = ...,
+        auth_url: builtins.str | None = ...,
+        spa_client_id: builtins.str | None = ...,
+        oidc_required_scope: builtins.str | None = ...,
         settings: global___Settings | None = ...,
         build_info: global___BuildInfo | None = ...,
         gateway_connection_info: global___InfoGatewayConnectionInfo | None = ...,
     ) -> None: ...
-    def HasField(self, field_name: typing.Literal["_hps_configured", b"_hps_configured", "build_info", b"build_info", "gateway_connection_info", b"gateway_connection_info", "hps_configured", b"hps_configured", "memory", b"memory", "settings", b"settings"]) -> builtins.bool: ...
-    def ClearField(self, field_name: typing.Literal["_hps_configured", b"_hps_configured", "auth_type", b"auth_type", "build_info", b"build_info", "gateway_connection_info", b"gateway_connection_info", "hps_configured", b"hps_configured", "memory", b"memory", "name", b"name", "settings", b"settings", "version", b"version"]) -> None: ...
+    def HasField(self, field_name: typing.Literal["_auth_url", b"_auth_url", "_hps_configured", b"_hps_configured", "_oidc_required_scope", b"_oidc_required_scope", "_spa_client_id", b"_spa_client_id", "auth_url", b"auth_url", "build_info", b"build_info", "gateway_connection_info", b"gateway_connection_info", "hps_configured", b"hps_configured", "memory", b"memory", "oidc_required_scope", b"oidc_required_scope", "settings", b"settings", "spa_client_id", b"spa_client_id"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["_auth_url", b"_auth_url", "_hps_configured", b"_hps_configured", "_oidc_required_scope", b"_oidc_required_scope", "_spa_client_id", b"_spa_client_id", "auth_type", b"auth_type", "auth_url", b"auth_url", "build_info", b"build_info", "gateway_connection_info", b"gateway_connection_info", "hps_configured", b"hps_configured", "memory", b"memory", "name", b"name", "oidc_required_scope", b"oidc_required_scope", "settings", b"settings", "spa_client_id", b"spa_client_id", "version", b"version"]) -> None: ...
+    @typing.overload
+    def WhichOneof(self, oneof_group: typing.Literal["_auth_url", b"_auth_url"]) -> typing.Literal["auth_url"] | None: ...
+    @typing.overload
     def WhichOneof(self, oneof_group: typing.Literal["_hps_configured", b"_hps_configured"]) -> typing.Literal["hps_configured"] | None: ...
+    @typing.overload
+    def WhichOneof(self, oneof_group: typing.Literal["_oidc_required_scope", b"_oidc_required_scope"]) -> typing.Literal["oidc_required_scope"] | None: ...
+    @typing.overload
+    def WhichOneof(self, oneof_group: typing.Literal["_spa_client_id", b"_spa_client_id"]) -> typing.Literal["spa_client_id"] | None: ...
 
 global___Info = Info
 
@@ -2939,6 +2976,7 @@ class Solution(google.protobuf.message.Message):
     HPS_FILES_FIELD_NUMBER: builtins.int
     CREATION_TIME_FIELD_NUMBER: builtins.int
     READY_FIELD_NUMBER: builtins.int
+    STATUS_FIELD_NUMBER: builtins.int
     ERRORS_FIELD_NUMBER: builtins.int
     WARNINGS_FIELD_NUMBER: builtins.int
     LIVE_FIELD_NUMBER: builtins.int
@@ -2978,6 +3016,7 @@ class Solution(google.protobuf.message.Message):
     cache_plot_data: builtins.bool
     creation_time: builtins.str
     ready: builtins.bool
+    status: global___SolutionStatus.ValueType
     live: builtins.bool
     """Whether the simulation is running."""
     outdated: builtins.bool
@@ -3053,6 +3092,7 @@ class Solution(google.protobuf.message.Message):
         hps_files: global___HpsFiles | None = ...,
         creation_time: builtins.str | None = ...,
         ready: builtins.bool | None = ...,
+        status: global___SolutionStatus.ValueType = ...,
         errors: collections.abc.Iterable[builtins.str] | None = ...,
         warnings: collections.abc.Iterable[builtins.str] | None = ...,
         live: builtins.bool | None = ...,
@@ -3088,7 +3128,7 @@ class Solution(google.protobuf.message.Message):
         views: collections.abc.Iterable[global___View] | None = ...,
     ) -> None: ...
     def HasField(self, field_name: typing.Literal["_analysis_type", b"_analysis_type", "_cache_plot_data", b"_cache_plot_data", "_creation_time", b"_creation_time", "_description", b"_description", "_distance_unit", b"_distance_unit", "_live", b"_live", "_n_elements", b"_n_elements", "_n_nodes", b"_n_nodes", "_n_results", b"_n_results", "_n_sets", b"_n_sets", "_name", b"_name", "_outdated", b"_outdated", "_physics_type", b"_physics_type", "_ready", b"_ready", "_solver_version", b"_solver_version", "_time_frequencies_unit", b"_time_frequencies_unit", "_unit_system", b"_unit_system", "analysis_type", b"analysis_type", "cache_plot_data", b"cache_plot_data", "creation_time", b"creation_time", "description", b"description", "distance_unit", b"distance_unit", "hps_files", b"hps_files", "live", b"live", "mesh_graphics_options", b"mesh_graphics_options", "n_elements", b"n_elements", "n_nodes", b"n_nodes", "n_results", b"n_results", "n_sets", b"n_sets", "name", b"name", "operation", b"operation", "outdated", b"outdated", "physics_type", b"physics_type", "ready", b"ready", "solver_version", b"solver_version", "time_frequencies_unit", b"time_frequencies_unit", "unit_system", b"unit_system", "worker", b"worker"]) -> builtins.bool: ...
-    def ClearField(self, field_name: typing.Literal["_analysis_type", b"_analysis_type", "_cache_plot_data", b"_cache_plot_data", "_creation_time", b"_creation_time", "_description", b"_description", "_distance_unit", b"_distance_unit", "_live", b"_live", "_n_elements", b"_n_elements", "_n_nodes", b"_n_nodes", "_n_results", b"_n_results", "_n_sets", b"_n_sets", "_name", b"_name", "_outdated", b"_outdated", "_physics_type", b"_physics_type", "_ready", b"_ready", "_solver_version", b"_solver_version", "_time_frequencies_unit", b"_time_frequencies_unit", "_unit_system", b"_unit_system", "analysis_type", b"analysis_type", "available_custom_selections", b"available_custom_selections", "available_mesh_properties", b"available_mesh_properties", "available_results", b"available_results", "available_trackers", b"available_trackers", "bodies", b"bodies", "cache_plot_data", b"cache_plot_data", "charts", b"charts", "configurable_charts", b"configurable_charts", "configurable_plots", b"configurable_plots", "creation_time", b"creation_time", "description", b"description", "distance_unit", b"distance_unit", "element_groups", b"element_groups", "errors", b"errors", "files", b"files", "hps_files", b"hps_files", "id", b"id", "live", b"live", "mesh_graphics_options", b"mesh_graphics_options", "n_elements", b"n_elements", "n_nodes", b"n_nodes", "n_results", b"n_results", "n_sets", b"n_sets", "name", b"name", "named_selections", b"named_selections", "operation", b"operation", "outdated", b"outdated", "physics_type", b"physics_type", "plots", b"plots", "ready", b"ready", "solver_named_selections", b"solver_named_selections", "solver_text_outputs", b"solver_text_outputs", "solver_version", b"solver_version", "time_frequencies", b"time_frequencies", "time_frequencies_unit", b"time_frequencies_unit", "unit_system", b"unit_system", "unsupported_element_types", b"unsupported_element_types", "views", b"views", "warnings", b"warnings", "worker", b"worker"]) -> None: ...
+    def ClearField(self, field_name: typing.Literal["_analysis_type", b"_analysis_type", "_cache_plot_data", b"_cache_plot_data", "_creation_time", b"_creation_time", "_description", b"_description", "_distance_unit", b"_distance_unit", "_live", b"_live", "_n_elements", b"_n_elements", "_n_nodes", b"_n_nodes", "_n_results", b"_n_results", "_n_sets", b"_n_sets", "_name", b"_name", "_outdated", b"_outdated", "_physics_type", b"_physics_type", "_ready", b"_ready", "_solver_version", b"_solver_version", "_time_frequencies_unit", b"_time_frequencies_unit", "_unit_system", b"_unit_system", "analysis_type", b"analysis_type", "available_custom_selections", b"available_custom_selections", "available_mesh_properties", b"available_mesh_properties", "available_results", b"available_results", "available_trackers", b"available_trackers", "bodies", b"bodies", "cache_plot_data", b"cache_plot_data", "charts", b"charts", "configurable_charts", b"configurable_charts", "configurable_plots", b"configurable_plots", "creation_time", b"creation_time", "description", b"description", "distance_unit", b"distance_unit", "element_groups", b"element_groups", "errors", b"errors", "files", b"files", "hps_files", b"hps_files", "id", b"id", "live", b"live", "mesh_graphics_options", b"mesh_graphics_options", "n_elements", b"n_elements", "n_nodes", b"n_nodes", "n_results", b"n_results", "n_sets", b"n_sets", "name", b"name", "named_selections", b"named_selections", "operation", b"operation", "outdated", b"outdated", "physics_type", b"physics_type", "plots", b"plots", "ready", b"ready", "solver_named_selections", b"solver_named_selections", "solver_text_outputs", b"solver_text_outputs", "solver_version", b"solver_version", "status", b"status", "time_frequencies", b"time_frequencies", "time_frequencies_unit", b"time_frequencies_unit", "unit_system", b"unit_system", "unsupported_element_types", b"unsupported_element_types", "views", b"views", "warnings", b"warnings", "worker", b"worker"]) -> None: ...
     @typing.overload
     def WhichOneof(self, oneof_group: typing.Literal["_analysis_type", b"_analysis_type"]) -> typing.Literal["analysis_type"] | None: ...
     @typing.overload

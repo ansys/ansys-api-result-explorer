@@ -681,11 +681,17 @@ message Info {
 
   AuthType auth_type = 5;
 
-  Settings settings = 6;
+  optional string auth_url = 6;
 
-  BuildInfo build_info = 7;
+  optional string spa_client_id = 7;
 
-  InfoGatewayConnectionInfo gateway_connection_info = 8;
+  optional string oidc_required_scope = 8;
+
+  Settings settings = 9;
+
+  BuildInfo build_info = 10;
+
+  InfoGatewayConnectionInfo gateway_connection_info = 11;
 
 }
 
@@ -1205,75 +1211,77 @@ message Solution {
 
   optional bool ready = 8;
 
-  repeated string errors = 9;
+  SolutionStatus status = 9;
 
-  repeated string warnings = 10;
+  repeated string errors = 10;
+
+  repeated string warnings = 11;
 
   // Whether the simulation is running.
-  optional bool live = 11;
+  optional bool live = 12;
 
   // Whether the solution is outdated (new data available).
-  optional bool outdated = 12;
+  optional bool outdated = 13;
 
-  Worker worker = 13;
+  Worker worker = 14;
 
-  repeated SolverNamedSelection solver_named_selections = 14;
+  repeated SolverNamedSelection solver_named_selections = 15;
 
-  repeated CustomSelectionDefinition available_custom_selections = 15;
+  repeated CustomSelectionDefinition available_custom_selections = 16;
 
-  optional int32 n_elements = 16;
+  optional int32 n_elements = 17;
 
-  optional int32 n_nodes = 17;
+  optional int32 n_nodes = 18;
 
-  optional string distance_unit = 18;
+  optional string distance_unit = 19;
 
-  repeated ElementGroup element_groups = 19;
+  repeated ElementGroup element_groups = 20;
 
-  repeated string unsupported_element_types = 20;
+  repeated string unsupported_element_types = 21;
 
-  optional string physics_type = 21;
+  optional string physics_type = 22;
 
-  optional string analysis_type = 22;
+  optional string analysis_type = 23;
 
-  optional string unit_system = 23;
+  optional string unit_system = 24;
 
-  optional int32 n_results = 24;
+  optional int32 n_results = 25;
 
-  optional string solver_version = 25;
+  optional string solver_version = 26;
 
   // Available DPF results. Not all of them are supported by plots and charts.
-  repeated AvailableResult available_results = 26;
+  repeated AvailableResult available_results = 27;
 
-  repeated TrackerType available_trackers = 27;
+  repeated TrackerType available_trackers = 28;
 
   // Mesh properties available for scoping.
-  repeated AvailableMeshProperty available_mesh_properties = 28;
+  repeated AvailableMeshProperty available_mesh_properties = 29;
 
-  optional int32 n_sets = 29;
+  optional int32 n_sets = 30;
 
-  repeated TimeFrequency time_frequencies = 30;
+  repeated TimeFrequency time_frequencies = 31;
 
-  optional string time_frequencies_unit = 31;
+  optional string time_frequencies_unit = 32;
 
-  repeated NamedSelection named_selections = 32;
+  repeated NamedSelection named_selections = 33;
 
-  MeshGraphicsOptions mesh_graphics_options = 33;
+  MeshGraphicsOptions mesh_graphics_options = 34;
 
-  repeated ConfigurablePlot configurable_plots = 34;
+  repeated ConfigurablePlot configurable_plots = 35;
 
-  repeated PlotDefinition plots = 35;
+  repeated PlotDefinition plots = 36;
 
-  repeated ConfigurableChart configurable_charts = 36;
+  repeated ConfigurableChart configurable_charts = 37;
 
-  repeated ChartDefinition charts = 37;
+  repeated ChartDefinition charts = 38;
 
-  repeated Body bodies = 38;
+  repeated Body bodies = 39;
 
-  Operation operation = 39;
+  Operation operation = 40;
 
-  repeated SolverTextOutputFile solver_text_outputs = 40;
+  repeated SolverTextOutputFile solver_text_outputs = 41;
 
-  repeated View views = 41;
+  repeated View views = 42;
 
 }
 
@@ -1344,6 +1352,13 @@ message SolutionSerialize {
 
   FEMetadataOptions fe_metadata_options = 13;
 
+}
+
+enum SolutionStatus {
+  SOLUTION_STATUS_LOADING = 0;
+  SOLUTION_STATUS_WAITING_FOR_RESULTS = 1;
+  SOLUTION_STATUS_READY = 2;
+  SOLUTION_STATUS_ERROR = 3;
 }
 
 message SolverNamedSelection {
@@ -1567,5 +1582,6 @@ message WsUpdateMessage {
 
 enum WsUpdateMessageType {
   WS_UPDATE_MESSAGE_TYPE_NEW_DATA = 0;
+  WS_UPDATE_MESSAGE_TYPE_SOLUTION_UPDATED = 1;
 }
 
