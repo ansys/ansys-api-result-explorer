@@ -239,6 +239,20 @@ enum ChunkingStrategy {
   CHUNKING_STRATEGY_SMALL = 2;
 }
 
+message ClientInstanceHeartbeatResponse {
+
+  string instance_id = 1;
+
+  int32 num_instances = 2;
+
+  int32 max_instances = 3;
+
+  int32 heartbeat_interval = 4;
+
+  int32 timeout = 5;
+
+}
+
 message ConfigurableChart {
 
   repeated ConfigurableChartResult results = 1;
