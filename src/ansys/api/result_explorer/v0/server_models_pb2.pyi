@@ -909,6 +909,33 @@ class ChartSeries(google.protobuf.message.Message):
 global___ChartSeries = ChartSeries
 
 @typing.final
+class ClientInstanceHeartbeatResponse(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    INSTANCE_ID_FIELD_NUMBER: builtins.int
+    NUM_INSTANCES_FIELD_NUMBER: builtins.int
+    MAX_INSTANCES_FIELD_NUMBER: builtins.int
+    HEARTBEAT_INTERVAL_FIELD_NUMBER: builtins.int
+    TIMEOUT_FIELD_NUMBER: builtins.int
+    instance_id: builtins.str
+    num_instances: builtins.int
+    max_instances: builtins.int
+    heartbeat_interval: builtins.int
+    timeout: builtins.int
+    def __init__(
+        self,
+        *,
+        instance_id: builtins.str = ...,
+        num_instances: builtins.int = ...,
+        max_instances: builtins.int = ...,
+        heartbeat_interval: builtins.int = ...,
+        timeout: builtins.int = ...,
+    ) -> None: ...
+    def ClearField(self, field_name: typing.Literal["heartbeat_interval", b"heartbeat_interval", "instance_id", b"instance_id", "max_instances", b"max_instances", "num_instances", b"num_instances", "timeout", b"timeout"]) -> None: ...
+
+global___ClientInstanceHeartbeatResponse = ClientInstanceHeartbeatResponse
+
+@typing.final
 class ConfigurableChart(google.protobuf.message.Message):
     DESCRIPTOR: google.protobuf.descriptor.Descriptor
 
