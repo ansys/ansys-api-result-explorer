@@ -1,4 +1,4 @@
-// Copyright (C) 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
+// Copyright (C) 2026 - 2027 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 //
 //
@@ -237,6 +237,20 @@ enum ChunkingStrategy {
   CHUNKING_STRATEGY_AUTO = 0;
   CHUNKING_STRATEGY_LARGE = 1;
   CHUNKING_STRATEGY_SMALL = 2;
+}
+
+message ClientInstanceHeartbeatResponse {
+
+  string instance_id = 1;
+
+  int32 num_instances = 2;
+
+  int32 max_instances = 3;
+
+  int32 heartbeat_interval = 4;
+
+  int32 timeout = 5;
+
 }
 
 message ConfigurableChart {
